@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Müşteri Hizmetleri Chatbot{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <h2>Profil Bilgileri</h2>
+    <div class="card">
+        <div class="info-row">
+            <span class="label">Ad Soyad</span>
+            <span class="value">{{ user.name }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">ID</span>
+            <span class="value">{{ user.user_id }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Adres</span>
+            <span class="value">{{ user.address }}</span>
+        </div>
+    </div>
+
+    <h3>Modem Bilgileri</h3>
+    {% if modem %}
+    <div class="card">
+        <div class="info-row">
+            <span class="label">Durum</span>
+            <span class="value">{{ modem.status }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Bağlantı Türü</span>
+            <span class="value">{{ modem.connection_type }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Son Restart</span>
+            <span class="value">{{ modem.last_restarted }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Uptime (gün)</span>
+            <span class="value">{{ modem.uptime_days }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Son Sorun</span>
+            <span class="value">{{ modem.last_issue }}</span>
+        </div>
+    </div>
+    {% else %}
+    <p>Modem bilgisi bulunamadı.</p>
+    {% endif %}
+
+    <h3>Paket Bilgileri</h3>
+    {% if package %}
+    <div class="card">
+        <div class="info-row">
+            <span class="label">Paket Adı</span>
+            <span class="value">{{ package.name }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">İndirme / Yükleme</span>
+            <span class="value">{{ package.down_speed }} / {{ package.up_speed }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Fiyat</span>
+            <span class="value">{{ package.price }} TL</span>
+        </div>
+    </div>
+    {% endif %}
+
+    <h3>Kullanım Bilgileri</h3>
+    {% if usage %}
+    <div class="card">
+        <div class="info-row">
+            <span class="label">Ay</span>
+            <span class="value">{{ usage.month }}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Kalan Kota</span>
+            <span class="value">{{ usage.remaining_quota }} / {{ usage.total_quota }}</span>
+        </div>
+        <progress value="{{ usage.total_quota - usage.remaining_quota }}" max="{{ usage.total_quota }}"></progress>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

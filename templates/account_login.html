@@ -1,0 +1,16 @@
+ {% extends "base.html" %}
+{% block title %}Müşteri Hizmetleri Chatbot{% endblock %}
+
+{% block content %}
+<section class="login-container">
+  <div class="login-content">
+    <h2>Giriş</h2>
+    <p class="login-subtitle">Aşağıdaki yöntemlerden biriyle giriş yapabilirsiniz</p>
+
+    <div class="login-actions">
+      <a class="action-btn" href="{{ url_for('auth.user_login') }}">Giriş Yap</a>
+      <a class="action-btn" href="{{ url_for('auth.user_login') }}">Yetkili Girişi Yap</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

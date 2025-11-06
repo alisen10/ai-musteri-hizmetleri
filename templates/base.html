@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Customer{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="header-bar">
+    <div class="header-left">
+        {% if session.get('user_id') %}
+        <a href="{{ url_for('account.account_chat') }}" class="site-logo">
+            <p>Müşteri Hizmetleri Chatbot</p>
+        </a>
+        {% else %}
+        <a href="{{ url_for('index') }}" class="site-logo">
+            <p>Müşteri Hizmetleri Chatbot</p>
+        </a>
+        {% endif %}
+    </div>
+        <div class="header-right">
+                    {% if session.get('user_id') %}
+                <div class="user-menu">
+                        <img src="{{ url_for('static', filename='user_icon.png') }}" alt="User" class="user-icon" id="userIcon">
+                    <div class="dropdown-menu" id="userDropdown">
+                        <a href="{{ url_for('account.profile') }}">Profil</a>
+                        <a href="{{ url_for('auth.logout') }}">Çıkış Yap</a>
+                    </div>
+                </div>
+            {% else %}
+                <a class="header-btn login-btn" href="{{ url_for('auth.user_login') }}">Giriş Yap</a>
+            {% endif %}
+        </div>
+
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

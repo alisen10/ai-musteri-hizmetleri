@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Müşteri Hizmetleri Chatbot{% endblock %}
+
+{% block content %}
+<section class="verify-code">
+    <h2>Telefonunuza gelen kodu girin</h2>
+    <br><br>
+    <div class="verify-content">
+        <form action="{{ url_for('auth.verify_code') }}" method="POST">
+            <input type="text" name="code" placeholder="Doğrulama Kodu" required>
+            <br><br>
+            <button type="submit" class="action-verify-btn">Doğrula</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

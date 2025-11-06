@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Müşteri Hizmetleri Chatbot{% endblock %}
+
+{% block content %}
+<div class="guest-chat-wrapper">
+    <div id="chatBoxGuest" class="guest-chat-box"></div>
+
+    <div class="guest-chat-input">
+        <input type="text" id="questionGuest" placeholder="Sorunuzu yazın...">
+        <button class= "submit-button"onclick="sendMessageWithoutId()">Gönder</button>
+    </div>
+</div>
+{% endblock %}
